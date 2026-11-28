@@ -1,0 +1,153 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    font-family:Arial,sans-serif;
+
+    background:linear-gradient(
+        -45deg,
+        #0f172a,
+        #2563eb,
+        #7c3aed,
+        #0ea5e9
+    );
+
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+
+    color:white;
+}
+
+@keyframes bgMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+h1{
+    margin:20px;
+    text-shadow:
+        0 0 20px white;
+}
+
+.game-container{
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
+#chessboard{
+
+    display:grid;
+
+    grid-template-columns:repeat(8,80px);
+    grid-template-rows:repeat(8,80px);
+
+    border-radius:20px;
+    overflow:hidden;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    box-shadow:
+        0 8px 32px rgba(0,0,0,.3);
+}
+
+.square{
+
+    width:80px;
+    height:80px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    transition:.3s;
+}
+
+.square:hover{
+    transform:scale(1.05);
+}
+
+.white{
+    background:#EEEED2;
+}
+
+.black{
+    background:#9a8ef7;
+}
+
+.selected{
+    outline:4px solid rgb(124, 124, 118);
+}
+
+.piece{
+    width:68px;
+    height:68px;
+
+    pointer-events:none;
+
+    transition:.3s ease;
+}
+
+.square:hover .piece{
+    transform:scale(1.15);
+}
+
+.capture-box{
+
+    width:220px;
+
+    min-height:360px;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.2);
+}
+
+.capture-box h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+#whiteCaptured,
+#blackCaptured{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+}
+
+.captured-piece img{
+
+    width:40px;
+    height:40px;
+}
