@@ -52,38 +52,9 @@ h1{
     align-items:center;
 }
 
+
+
 #chessboard{
-    width:640px;
-    height:640px;
-
-    display:grid;
-    grid-template-columns:repeat(8,1fr);
-    grid-template-rows:repeat(8,1fr);
-
-    border-radius:20px;
-    overflow:hidden;
-
-    background:rgba(255,255,255,.08);
-    backdrop-filter:blur(15px);
-    border:1px solid rgba(255,255,255,.2);
-
-    box-shadow:
-        0 8px 32px rgba(0,0,0,.3);
-}
-
-.square{
-    width:100%;
-    height:100%;
-    aspect-ratio:1/1;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    transition:.3s;
-}
-
-/* #chessboard{
 
     display:grid;
 
@@ -113,7 +84,7 @@ h1{
     align-items:center;
 
     transition:.3s;
-} */
+}
 
 .square:hover{
     transform:scale(1.05);
